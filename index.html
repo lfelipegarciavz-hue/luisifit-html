@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LuisiFit — Brand Style Guide · Boutique Palette</title>
+  <meta name="description" content="Brand style guide for LuisiFit's refined boutique gym light and dark web palette." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      color-scheme: light;
+      --bg: #F7F8F7;
+      --bg-soft: #EEF2F0;
+      --surface: #FFFFFF;
+      --surface-2: #F9FBFA;
+      --text: #111313;
+      --muted: #606564;
+      --muted-2: #7C8582;
+      --primary: #3F7D8E;
+      --primary-ink: #FFFFFF;
+      --primary-soft: #DCEBF0;
+      --accent: #8C8B55;
+      --accent-strong: #767542;
+      --sage: #BAC5C2;
+      --border: rgba(96, 101, 100, .16);
+      --border-strong: rgba(63, 125, 142, .28);
+      --shadow: 0 24px 80px rgba(17, 19, 19, .10);
+      --shadow-soft: 0 14px 40px rgba(17, 19, 19, .07);
+      --success: #4E8F72;
+      --warning: #B68A35;
+      --danger: #B4534F;
+      --doc-bg: var(--bg);
+      --chip-bg: var(--primary-soft);
+      --chip-text: var(--primary);
+      --chip-border: rgba(63,125,142,.18);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --container: 1120px;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0E1111;
+      --bg-soft: #121716;
+      --surface: #171B1A;
+      --surface-2: #222826;
+      --text: #F5F7F6;
+      --muted: #BAC5C2;
+      --muted-2: #8B9692;
+      --primary: #A2CAD6;
+      --primary-ink: #0E1111;
+      --primary-soft: rgba(162, 202, 214, .14);
+      --accent: #A6A46E;
+      --accent-strong: #C5C389;
+      --sage: #2E3533;
+      --border: rgba(186, 197, 194, .16);
+      --border-strong: rgba(162, 202, 214, .34);
+      --shadow: 0 26px 80px rgba(0, 0, 0, .42);
+      --shadow-soft: 0 16px 46px rgba(0, 0, 0, .30);
+      --success: #80C3A0;
+      --warning: #D6B165;
+      --danger: #E0837D;
+      --doc-bg: var(--bg);
+      --chip-bg: rgba(162, 202, 214, .14);
+      --chip-text: var(--primary);
+      --chip-border: rgba(162,202,214,.24);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 8% 7%, var(--primary-soft), transparent 34%),
+        radial-gradient(circle at 93% 4%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 30%),
+        var(--doc-bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .page-wrap { width: min(var(--container), calc(100% - 40px)); margin-inline: auto; padding-bottom: 80px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--text);
+      color: var(--bg);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+    .mark::before, .mark::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 4px;
+      border-radius: 99px;
+      background: currentColor;
+      transform: rotate(24deg);
+    }
+    .mark::before { top: 13px; left: 9px; box-shadow: 0 8px 0 currentColor; }
+    .mark::after { right: 7px; bottom: 10px; width: 16px; }
+
+    .brand-word {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      font-size: 1.28rem;
+      white-space: nowrap;
+    }
+    .topbar-title {
+      color: var(--muted-2);
+      font-size: .82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sep { width: 1px; height: 22px; background: var(--border); flex: 0 0 auto; }
+
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.04);
+    }
+    .theme-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: .78rem;
+      font-weight: 800;
+    }
+    html[data-theme="light"] .theme-btn-light,
+    html[data-theme="dark"] .theme-btn-dark {
+      background: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .hero { padding: 70px 0 54px; border-bottom: 1px solid var(--border); margin-bottom: 56px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .eyebrow-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 16%, transparent); }
+    h1, h2, h3 { font-family: "Syne", sans-serif; letter-spacing: -.055em; line-height: .98; }
+    h1 { font-size: clamp(3rem, 7vw, 6.5rem); max-width: 900px; margin-top: 22px; }
+    .text-accent { color: var(--primary); }
+    .hero-sub { max-width: 660px; margin-top: 22px; color: var(--muted); font-size: clamp(1.02rem, 1.7vw, 1.22rem); }
+    .theme-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 26px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--chip-text);
+      font-size: .74rem;
+      font-weight: 900;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 54px; }
+    .toc a { padding: 8px 14px; border-radius: 999px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); font-size: .82rem; font-weight: 800; }
+    .toc a:hover { color: var(--primary); border-color: var(--border-strong); }
+
+    .section { margin-bottom: 70px; }
+    .section-header { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 26px; }
+    .section-title { font-size: clamp(2rem, 4vw, 3.2rem); }
+    .section-note { color: var(--muted); font-size: .94rem; max-width: 430px; }
+    .subsection-label { margin: 26px 0 13px; color: var(--muted-2); font-size: .76rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+    .swatch-card, .gradient-card, .type-card, .component-block, .spec-card {
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+    .swatch-card { transition: transform .18s ease, border-color .18s ease; }
+    .swatch-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .swatch-preview { height: 88px; }
+    .swatch-info { padding: 12px 13px; border-top: 1px solid var(--border); }
+    .swatch-name { font-size: .86rem; font-weight: 900; color: var(--text); }
+    .swatch-hex { margin-top: 2px; color: var(--muted); font-size: .78rem; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .swatch-role { margin-top: 5px; color: var(--muted-2); font-size: .72rem; }
+
+    .gradient-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .gradient-preview { height: 118px; }
+    .gradient-info { padding: 14px; border-top: 1px solid var(--border); }
+    .gradient-name { font-weight: 900; }
+    .gradient-stops { margin-top: 4px; color: var(--muted); font-size: .78rem; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .gradient-usage { margin-top: 5px; color: var(--muted-2); font-size: .78rem; }
+
+    .type-grid { display: grid; gap: 14px; }
+    .type-card { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 24px; }
+    .type-label { color: var(--primary); font-size: .76rem; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+    .type-spec { margin-top: 6px; color: var(--muted); font-size: .82rem; }
+
+    .component-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .component-block { padding: 22px; }
+    .component-label { color: var(--muted-2); font-size: .75rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; font-weight: 900; letter-spacing: -.01em; transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--primary); color: var(--primary-ink); box-shadow: 0 18px 40px color-mix(in srgb, var(--primary) 34%, transparent); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    html[data-theme="dark"] .btn-accent { color: #111313; }
+    .btn-small { min-height: 36px; padding: 0 14px; font-size: .82rem; }
+
+    .card-demo { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-soft); }
+    .icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: var(--primary-soft); color: var(--primary); font-weight: 900; margin-bottom: 18px; }
+    .tag { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-size: .78rem; font-weight: 900; }
+    .tag-accent { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent-strong); }
+
+    .nav-demo { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 18px; border-radius: 20px; background: color-mix(in srgb, var(--bg) 84%, transparent); border: 1px solid var(--border); }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-weight: 800; font-size: .9rem; }
+
+    .input-demo { min-height: 48px; width: min(100%, 300px); border-radius: 999px; padding: 0 16px; border: 1px solid var(--border); background: var(--surface); color: var(--text); outline: none; }
+    .input-demo:focus { border-color: var(--border-strong); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 12%, transparent); }
+
+    .do-dont { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .spec-card { padding: 22px; }
+    .spec-card h3 { font-size: 1.35rem; margin-bottom: 12px; }
+    .spec-card ul { display: grid; gap: 10px; padding-left: 20px; color: var(--muted); }
+    .spec-card li::marker { color: var(--primary); }
+
+    footer { margin-top: 70px; border-top: 1px solid var(--border); padding-top: 26px; display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; color: var(--muted-2); font-size: .82rem; }
+
+    @media (max-width: 760px) {
+      .page-wrap { width: min(100% - 28px, var(--container)); }
+      .topbar { min-height: 68px; }
+      .topbar-title, .sep { display: none; }
+      .theme-btn { padding: 7px 10px; }
+      .hero { padding-top: 48px; }
+      .section-header { display: block; }
+      .section-note { margin-top: 10px; }
+      .type-card { grid-template-columns: 1fr; }
+      .do-dont { grid-template-columns: 1fr; }
+      .nav-demo { align-items: flex-start; flex-direction: column; }
+      .nav-links { flex-wrap: wrap; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="brand-word">LuisiFit</span>
+        <span class="sep"></span>
+        <span class="topbar-title">Brand Style Guide · Boutique Palette · v2.0</span>
+      </div>
+      <div class="theme-toggle" aria-label="Theme switcher">
+        <button class="theme-btn theme-btn-light" type="button" onclick="setTheme('light')">☀️ Light</button>
+        <button class="theme-btn theme-btn-dark" type="button" onclick="setTheme('dark')">🌙 Dark</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Boutique gym design system</div>
+        <h1>Quiet confidence, <span class="text-accent">clean energy</span>.</h1>
+        <p class="hero-sub">A refined style guide for LuisiFit using the new web palette: airy light mode for trust and conversion, plus a premium dark mode for depth, contrast and evening-class drama.</p>
+        <div class="theme-badge"><span class="eyebrow-dot"></span><span id="theme-label">Light Theme · Default web experience</span></div>
+      </section>
+
+      <nav class="toc" aria-label="Contents">
+        <a href="#colors">🎨 Colors</a>
+        <a href="#gradients">✨ Gradients</a>
+        <a href="#typography">Aa Typography</a>
+        <a href="#buttons">↗ Buttons</a>
+        <a href="#cards">▣ Cards</a>
+        <a href="#navigation">≡ Navigation</a>
+        <a href="#forms">⌨ Forms</a>
+        <a href="#usage">✓ Usage Rules</a>
+      </nav>
+
+      <section class="section" id="colors">
+        <div class="section-header">
+          <h2 class="section-title">Colors</h2>
+          <p class="section-note">A restrained boutique palette. Blue is action, olive is special emphasis, sage is breathing room, charcoal anchors the brand.</p>
+        </div>
+
+        <div class="subsection-label">Core Brand Palette</div>
+        <div class="swatch-grid">
+          <article class="swatch-card"><div class="swatch-preview" style="background:#111313"></div><div class="swatch-info"><div class="swatch-name">Charcoal Ink</div><div class="swatch-hex">#111313</div><div class="swatch-role">Logo mark · headings · strong contrast</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#606564"></div><div class="swatch-info"><div class="swatch-name">Warm Graphite</div><div class="swatch-hex">#606564</div><div class="swatch-role">Body text · secondary UI</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#F7F8F7"></div><div class="swatch-info"><div class="swatch-name">Studio White</div><div class="swatch-hex">#F7F8F7</div><div class="swatch-role">Light page background</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#BAC5C2"></div><div class="swatch-info"><div class="swatch-name">Soft Sage</div><div class="swatch-hex">#BAC5C2</div><div class="swatch-role">Calm panels · dividers · visual rest</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#8C8B55"></div><div class="swatch-info"><div class="swatch-name">Olive Edition</div><div class="swatch-hex">#8C8B55</div><div class="swatch-role">Premium accent · badges · tiny highlights</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#A2CAD6"></div><div class="swatch-info"><div class="swatch-name">Dusty Sky</div><div class="swatch-hex">#A2CAD6</div><div class="swatch-role">Original brand blue · dark CTA · soft highlight</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#3F7D8E"></div><div class="swatch-info"><div class="swatch-name">Action Blue</div><div class="swatch-hex">#3F7D8E</div><div class="swatch-role">Light theme primary CTA · links · active states</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#DCEBF0"></div><div class="swatch-info"><div class="swatch-name">Blue Mist</div><div class="swatch-hex">#DCEBF0</div><div class="swatch-role">Tags · icon backgrounds · highlight areas</div></div></article>
+        </div>
+
+        <div class="subsection-label">Light Theme Tokens</div>
+        <div class="swatch-grid">
+          <article class="swatch-card"><div class="swatch-preview" style="background:#F7F8F7"></div><div class="swatch-info"><div class="swatch-name">Background</div><div class="swatch-hex">#F7F8F7</div><div class="swatch-role">Main page canvas</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#EEF2F0"></div><div class="swatch-info"><div class="swatch-name">Soft Background</div><div class="swatch-hex">#EEF2F0</div><div class="swatch-role">Bands · section breaks</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#FFFFFF; border:1px solid rgba(96,101,100,.16)"></div><div class="swatch-info"><div class="swatch-name">Surface</div><div class="swatch-hex">#FFFFFF</div><div class="swatch-role">Cards · nav · forms</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#111313"></div><div class="swatch-info"><div class="swatch-name">Text</div><div class="swatch-hex">#111313</div><div class="swatch-role">Primary copy and headings</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#7C8582"></div><div class="swatch-info"><div class="swatch-name">Muted 2</div><div class="swatch-hex">#7C8582</div><div class="swatch-role">Metadata · secondary captions</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:rgba(96,101,100,.16)"></div><div class="swatch-info"><div class="swatch-name">Border</div><div class="swatch-hex">rgba(96,101,100,.16)</div><div class="swatch-role">Card borders · dividers</div></div></article>
+        </div>
+
+        <div class="subsection-label">Dark Theme Tokens</div>
+        <div class="swatch-grid">
+          <article class="swatch-card"><div class="swatch-preview" style="background:#0E1111"></div><div class="swatch-info"><div class="swatch-name">Night Base</div><div class="swatch-hex">#0E1111</div><div class="swatch-role">Dark page canvas</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#121716"></div><div class="swatch-info"><div class="swatch-name">Night Soft</div><div class="swatch-hex">#121716</div><div class="swatch-role">Bands · section depth</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#171B1A"></div><div class="swatch-info"><div class="swatch-name">Dark Surface</div><div class="swatch-hex">#171B1A</div><div class="swatch-role">Cards · nav · panels</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#F5F7F6"></div><div class="swatch-info"><div class="swatch-name">Text Light</div><div class="swatch-hex">#F5F7F6</div><div class="swatch-role">Dark headings and body</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#BAC5C2"></div><div class="swatch-info"><div class="swatch-name">Dark Muted</div><div class="swatch-hex">#BAC5C2</div><div class="swatch-role">Long-form copy on dark</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#2E3533"></div><div class="swatch-info"><div class="swatch-name">Dark Sage</div><div class="swatch-hex">#2E3533</div><div class="swatch-role">Subtle containers · quiet fill</div></div></article>
+        </div>
+
+        <div class="subsection-label">Semantic Colors</div>
+        <div class="swatch-grid">
+          <article class="swatch-card"><div class="swatch-preview" style="background:#4E8F72"></div><div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-hex">#4E8F72</div><div class="swatch-role">Completed goals · positive state</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#B68A35"></div><div class="swatch-info"><div class="swatch-name">Warning</div><div class="swatch-hex">#B68A35</div><div class="swatch-role">Limited spots · reminders</div></div></article>
+          <article class="swatch-card"><div class="swatch-preview" style="background:#B4534F"></div><div class="swatch-info"><div class="swatch-name">Danger</div><div class="swatch-hex">#B4534F</div><div class="swatch-role">Errors · destructive actions</div></div></article>
+        </div>
+      </section>
+
+      <section class="section" id="gradients">
+        <div class="section-header">
+          <h2 class="section-title">Gradients</h2>
+          <p class="section-note">Use gradients like studio lighting: subtle, directional and never everywhere at once.</p>
+        </div>
+
+        <div class="gradient-grid">
+          <article class="gradient-card"><div class="gradient-preview" style="background:linear-gradient(135deg,#DCEBF0,#F7F8F7)"></div><div class="gradient-info"><div class="gradient-name">Light Hero Wash</div><div class="gradient-stops">#DCEBF0 → #F7F8F7</div><div class="gradient-usage">Hero background glow · quiet section depth</div></div></article>
+          <article class="gradient-card"><div class="gradient-preview" style="background:linear-gradient(135deg,#BAC5C2,#DCEBF0)"></div><div class="gradient-info"><div class="gradient-name">Sage to Mist</div><div class="gradient-stops">#BAC5C2 → #DCEBF0</div><div class="gradient-usage">Photo panels · soft illustrations</div></div></article>
+          <article class="gradient-card"><div class="gradient-preview" style="background:linear-gradient(145deg,#111313,#3F7D8E)"></div><div class="gradient-info"><div class="gradient-name">Feature Depth</div><div class="gradient-stops">#111313 → #3F7D8E</div><div class="gradient-usage">Feature panels · dramatic content blocks</div></div></article>
+          <article class="gradient-card"><div class="gradient-preview" style="background:radial-gradient(circle at 15% 15%,rgba(162,202,214,.22),transparent 35%),radial-gradient(circle at 90% 10%,rgba(140,139,85,.18),transparent 35%),#0E1111"></div><div class="gradient-info"><div class="gradient-name">Dark Studio Glow</div><div class="gradient-stops">Sky glow + olive glow on #0E1111</div><div class="gradient-usage">Dark hero and CTA backgrounds</div></div></article>
+          <article class="gradient-card"><div class="gradient-preview" style="background:linear-gradient(135deg,#8C8B55,#BAC5C2)"></div><div class="gradient-info"><div class="gradient-name">Olive Premium</div><div class="gradient-stops">#8C8B55 → #BAC5C2</div><div class="gradient-usage">Membership badge · small premium surfaces only</div></div></article>
+          <article class="gradient-card"><div class="gradient-preview" style="background:linear-gradient(135deg,#3F7D8E,#A2CAD6)"></div><div class="gradient-info"><div class="gradient-name">Action Blue Lift</div><div class="gradient-stops">#3F7D8E → #A2CAD6</div><div class="gradient-usage">CTA hover state · progress UI</div></div></article>
+        </div>
+      </section>
+
+      <section class="section" id="typography">
+        <div class="section-header">
+          <h2 class="section-title">Typography</h2>
+          <p class="section-note">Syne gives the brand its confident shoulders. DM Sans keeps the coaching experience warm and readable.</p>
+        </div>
+
+        <div class="type-grid">
+          <article class="type-card"><div><div class="type-label">Display / Hero</div><div class="type-spec">Syne · 800 · clamp(48px, 8vw, 110px) · line-height .98</div></div><div style="font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,4.8rem);font-weight:800;line-height:.98;letter-spacing:-.06em;">Transforma tu <span class="text-accent">cuerpo</span>.</div></article>
+          <article class="type-card"><div><div class="type-label">Section Heading</div><div class="type-spec">Syne · 700/800 · clamp(38px, 5vw, 70px) · line-height .98</div></div><div style="font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:800;line-height:.98;letter-spacing:-.055em;">Entrena con dirección.</div></article>
+          <article class="type-card"><div><div class="type-label">Body Copy</div><div class="type-spec">DM Sans · 400/500 · 16–20px · line-height 1.55–1.7</div></div><p style="font-size:1.05rem;color:var(--muted);max-width:560px;">Programas personalizados con entrenamiento, nutrición y seguimiento real. Una experiencia boutique: clara, cercana y diseñada para que avances sin ruido.</p></article>
+          <article class="type-card"><div><div class="type-label">Eyebrow / Tags</div><div class="type-spec">DM Sans · 800/900 · 12px · tracking .08em · uppercase</div></div><div><span class="eyebrow"><span class="eyebrow-dot"></span>Boutique coaching</span></div></article>
+          <article class="type-card"><div><div class="type-label">UI Text</div><div class="type-spec">DM Sans · 700/800 · 13–15px · short labels</div></div><div style="display:grid;gap:8px;color:var(--muted)"><strong style="color:var(--text)">Reserva consulta</strong><span>Servicios · Proceso · Precios</span><span style="font-size:.82rem;color:var(--muted-2)">Hoy · 6:30 PM · 8 cupos</span></div></article>
+        </div>
+      </section>
+
+      <section class="section" id="buttons">
+        <div class="section-header">
+          <h2 class="section-title">Buttons</h2>
+          <p class="section-note">One clear CTA color. Secondary buttons stay quiet so the page does not become a confetti treadmill.</p>
+        </div>
+
+        <div class="component-grid">
+          <div class="component-block"><div class="component-label">Primary actions</div><div class="row"><button class="btn btn-primary">Reserva consulta</button><button class="btn btn-primary">Quiero empezar →</button><button class="btn btn-primary btn-small">Guardar</button></div></div>
+          <div class="component-block"><div class="component-label">Secondary actions</div><div class="row"><button class="btn btn-secondary">Ver cómo funciona</button><button class="btn btn-secondary">Cancelar</button><button class="btn btn-secondary btn-small">Editar</button></div></div>
+          <div class="component-block"><div class="component-label">Premium / limited accent</div><div class="row"><button class="btn btn-accent">Plan Elite</button><button class="btn btn-accent btn-small">Popular</button></div></div>
+        </div>
+      </section>
+
+      <section class="section" id="cards">
+        <div class="section-header">
+          <h2 class="section-title">Cards</h2>
+          <p class="section-note">Rounded, spacious, tactile. The cards should feel like clean equipment in a private studio.</p>
+        </div>
+
+        <div class="component-grid">
+          <article class="card-demo"><div class="icon">01</div><h3>Entrenamiento personalizado</h3><p style="color:var(--muted);margin-top:10px">Rutinas adaptadas a tu cuerpo, objetivo, nivel y agenda. Cada semana se ajusta según tu progreso.</p><div style="margin-top:18px"><span class="tag">Popular</span></div></article>
+          <article class="card-demo"><div class="icon" style="background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent-strong)">02</div><h3>Nutrición flexible</h3><p style="color:var(--muted);margin-top:10px">Planes de comida real, macros claros y hábitos sostenibles. Cero dietas imposibles.</p><div style="margin-top:18px"><span class="tag tag-accent">1:1</span></div></article>
+          <article class="card-demo"><span class="tag">Más popular</span><h3 style="margin-top:18px">Completo</h3><div style="font-family:'Syne',sans-serif;font-size:3rem;letter-spacing:-.06em;font-weight:800;margin-top:12px">$99</div><p style="color:var(--muted)">/mes</p><button class="btn btn-primary" style="margin-top:18px;width:100%">Quiero este plan</button></article>
+        </div>
+      </section>
+
+      <section class="section" id="navigation">
+        <div class="section-header">
+          <h2 class="section-title">Navigation</h2>
+          <p class="section-note">Sticky, glassy and minimal. Keep nav labels short and action-oriented.</p>
+        </div>
+
+        <div class="nav-demo">
+          <div style="display:flex;align-items:center;gap:12px"><span class="mark" aria-hidden="true"></span><span class="brand-word">LuisiFit</span></div>
+          <div class="nav-links"><a>Servicios</a><a>Proceso</a><a>Precios</a><a>Testimonios</a></div>
+          <button class="btn btn-primary btn-small">Reserva consulta</button>
+        </div>
+      </section>
+
+      <section class="section" id="forms">
+        <div class="section-header">
+          <h2 class="section-title">Forms</h2>
+          <p class="section-note">Forms should feel soft, fast and low-friction. Use round fields, visible focus, and fewer questions.</p>
+        </div>
+
+        <div class="component-grid">
+          <div class="component-block"><div class="component-label">Consultation CTA</div><div class="row"><input class="input-demo" placeholder="Tu correo electrónico"><button class="btn btn-primary">Reservar →</button></div></div>
+          <div class="component-block"><div class="component-label">Status tags</div><div class="row"><span class="tag">Popular</span><span class="tag tag-accent">Premium</span><span class="tag" style="background:color-mix(in srgb,var(--success) 20%,transparent);color:var(--success)">Completado</span><span class="tag" style="background:color-mix(in srgb,var(--warning) 20%,transparent);color:var(--warning)">8 cupos</span></div></div>
+        </div>
+      </section>
+
+      <section class="section" id="usage">
+        <div class="section-header">
+          <h2 class="section-title">Usage Rules</h2>
+          <p class="section-note">The palette works because it has hierarchy. Let the colors take turns.</p>
+        </div>
+
+        <div class="do-dont">
+          <article class="spec-card"><h3>Do</h3><ul><li>Use Action Blue for the primary CTA and important active states.</li><li>Use Olive Edition sparingly for premium tags, limited spots or special emphasis.</li><li>Keep most surfaces white or near-white in light mode.</li><li>Use sage and blue mist as quiet background accents, not loud blocks.</li><li>Use large spacing and rounded cards to maintain the boutique feel.</li></ul></article>
+          <article class="spec-card"><h3>Don’t</h3><ul><li>Do not use olive and blue at equal volume in the same section.</li><li>Do not place long paragraphs on saturated olive backgrounds.</li><li>Do not overuse gradients. One hero glow and one feature block is enough.</li><li>Do not make every card colorful. Let one element lead.</li><li>Do not use pure black for large dark backgrounds. Use #0E1111 instead.</li></ul></article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>LuisiFit Brand Style Guide · v2.0 · Boutique Palette</span>
+      <span>Fonts: <strong>Syne</strong> for headings · <strong>DM Sans</strong> for body</span>
+    </footer>
+  </div>
+
+  <script>
+    const html = document.documentElement;
+    const label = document.getElementById('theme-label');
+    function setTheme(theme) {
+      html.dataset.theme = theme;
+      label.textContent = theme === 'dark' ? 'Dark Theme · Premium studio mode' : 'Light Theme · Default web experience';
+      try { localStorage.setItem('luisifit-style-guide-theme', theme); } catch (e) {}
+    }
+    try {
+      const stored = localStorage.getItem('luisifit-style-guide-theme');
+      if (stored === 'light' || stored === 'dark') setTheme(stored);
+    } catch (e) {}
+  </script>
+</body>
+</html>
