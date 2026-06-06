@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LuisiFit — Brand Style Guide · Boutique Palette</title>
-  <meta name="description" content="Brand style guide for LuisiFit's refined boutique gym light and dark web palette." />
+  <title>LuisiFit — Brand Style Guide · Pairing B</title>
+  <meta name="description" content="Brand style guide for LuisiFit's refined boutique gym palette using Pairing B typography: Space Grotesk, Source Sans 3, and Inter." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -41,6 +41,9 @@
       --radius-lg: 24px;
       --radius-md: 16px;
       --container: 1120px;
+      --font-display: "Space Grotesk";
+      --font-heading: "Source Sans 3";
+      --font-body: "Inter";
     }
 
     html[data-theme="dark"] {
@@ -73,7 +76,7 @@
 
     html { scroll-behavior: smooth; }
     body {
-      font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--font-body), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
         radial-gradient(circle at 8% 7%, var(--primary-soft), transparent 34%),
         radial-gradient(circle at 93% 4%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 30%),
@@ -130,7 +133,7 @@
     .mark::after { right: 7px; bottom: 10px; width: 16px; }
 
     .brand-word {
-      font-family: "Syne", sans-serif;
+      font-family: var(--font-display), sans-serif;
       font-weight: 800;
       letter-spacing: -.04em;
       font-size: 1.28rem;
@@ -189,8 +192,9 @@
       letter-spacing: .08em;
     }
     .eyebrow-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 16%, transparent); }
-    h1, h2, h3 { font-family: "Syne", sans-serif; letter-spacing: -.055em; line-height: .98; }
-    h1 { font-size: clamp(3rem, 7vw, 6.5rem); max-width: 900px; margin-top: 22px; }
+    h1 { font-family: var(--font-display), sans-serif; letter-spacing: -.035em; line-height: .96; }
+    h2, h3 { font-family: var(--font-heading), sans-serif; letter-spacing: -.025em; line-height: 1.04; }
+    h1 { font-size: clamp(3rem, 7vw, 6.5rem); max-width: 900px; margin-top: 22px; font-weight: 700; }
     .text-accent { color: var(--primary); }
     .hero-sub { max-width: 660px; margin-top: 22px; color: var(--muted); font-size: clamp(1.02rem, 1.7vw, 1.22rem); }
     .theme-badge {
@@ -393,15 +397,15 @@
       <section class="section" id="typography">
         <div class="section-header">
           <h2 class="section-title">Typography</h2>
-          <p class="section-note">Syne gives the brand its confident shoulders. DM Sans keeps the coaching experience warm and readable.</p>
+          <p class="section-note">Pairing B gives LuisiFit a sharper editorial spark: Space Grotesk grabs attention in the hero, Source Sans 3 keeps section headings friendly and clear, and Inter handles body/UI with quiet precision.</p>
         </div>
 
         <div class="type-grid">
-          <article class="type-card"><div><div class="type-label">Display / Hero</div><div class="type-spec">Syne · 800 · clamp(48px, 8vw, 110px) · line-height .98</div></div><div style="font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,4.8rem);font-weight:800;line-height:.98;letter-spacing:-.06em;">Transforma tu <span class="text-accent">cuerpo</span>.</div></article>
-          <article class="type-card"><div><div class="type-label">Section Heading</div><div class="type-spec">Syne · 700/800 · clamp(38px, 5vw, 70px) · line-height .98</div></div><div style="font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:800;line-height:.98;letter-spacing:-.055em;">Entrena con dirección.</div></article>
-          <article class="type-card"><div><div class="type-label">Body Copy</div><div class="type-spec">DM Sans · 400/500 · 16–20px · line-height 1.55–1.7</div></div><p style="font-size:1.05rem;color:var(--muted);max-width:560px;">Programas personalizados con entrenamiento, nutrición y seguimiento real. Una experiencia boutique: clara, cercana y diseñada para que avances sin ruido.</p></article>
-          <article class="type-card"><div><div class="type-label">Eyebrow / Tags</div><div class="type-spec">DM Sans · 800/900 · 12px · tracking .08em · uppercase</div></div><div><span class="eyebrow"><span class="eyebrow-dot"></span>Boutique coaching</span></div></article>
-          <article class="type-card"><div><div class="type-label">UI Text</div><div class="type-spec">DM Sans · 700/800 · 13–15px · short labels</div></div><div style="display:grid;gap:8px;color:var(--muted)"><strong style="color:var(--text)">Reserva consulta</strong><span>Servicios · Proceso · Precios</span><span style="font-size:.82rem;color:var(--muted-2)">Hoy · 6:30 PM · 8 cupos</span></div></article>
+          <article class="type-card"><div><div class="type-label">Display / Hero</div><div class="type-spec">Space Grotesk · 700 · clamp(48px, 8vw, 104px) · line-height .96</div></div><div style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2.2rem,5vw,4.8rem);font-weight:700;line-height:.96;letter-spacing:-.035em;">Transforma tu <span class="text-accent">cuerpo</span>.</div></article>
+          <article class="type-card"><div><div class="type-label">Section Heading</div><div class="type-spec">Source Sans 3 · 700/800 · clamp(34px, 4.6vw, 64px) · line-height 1.04</div></div><div style="font-family:'Source Sans 3',sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:800;line-height:1.04;letter-spacing:-.03em;">Entrena con dirección.</div></article>
+          <article class="type-card"><div><div class="type-label">Body Copy</div><div class="type-spec">Inter · 400/500 · 16–20px · line-height 1.55–1.7</div></div><p style="font-family:'Inter',sans-serif;font-size:1.05rem;color:var(--muted);max-width:560px;">Programas personalizados con entrenamiento, nutrición y seguimiento real. Una experiencia boutique: clara, cercana y diseñada para que avances sin ruido.</p></article>
+          <article class="type-card"><div><div class="type-label">Eyebrow / Tags</div><div class="type-spec">Inter · 800/900 · 12px · tracking .08em · uppercase</div></div><div><span class="eyebrow"><span class="eyebrow-dot"></span>Boutique coaching</span></div></article>
+          <article class="type-card"><div><div class="type-label">UI Text</div><div class="type-spec">Inter · 700/800 · 13–15px · short labels</div></div><div style="display:grid;gap:8px;color:var(--muted)"><strong style="color:var(--text)">Reserva consulta</strong><span>Servicios · Proceso · Precios</span><span style="font-size:.82rem;color:var(--muted-2)">Hoy · 6:30 PM · 8 cupos</span></div></article>
         </div>
       </section>
 
@@ -427,7 +431,7 @@
         <div class="component-grid">
           <article class="card-demo"><div class="icon">01</div><h3>Entrenamiento personalizado</h3><p style="color:var(--muted);margin-top:10px">Rutinas adaptadas a tu cuerpo, objetivo, nivel y agenda. Cada semana se ajusta según tu progreso.</p><div style="margin-top:18px"><span class="tag">Popular</span></div></article>
           <article class="card-demo"><div class="icon" style="background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent-strong)">02</div><h3>Nutrición flexible</h3><p style="color:var(--muted);margin-top:10px">Planes de comida real, macros claros y hábitos sostenibles. Cero dietas imposibles.</p><div style="margin-top:18px"><span class="tag tag-accent">1:1</span></div></article>
-          <article class="card-demo"><span class="tag">Más popular</span><h3 style="margin-top:18px">Completo</h3><div style="font-family:'Syne',sans-serif;font-size:3rem;letter-spacing:-.06em;font-weight:800;margin-top:12px">$99</div><p style="color:var(--muted)">/mes</p><button class="btn btn-primary" style="margin-top:18px;width:100%">Quiero este plan</button></article>
+          <article class="card-demo"><span class="tag">Más popular</span><h3 style="margin-top:18px">Completo</h3><div style="font-family:'Space Grotesk',sans-serif;font-size:3rem;letter-spacing:-.06em;font-weight:800;margin-top:12px">$99</div><p style="color:var(--muted)">/mes</p><button class="btn btn-primary" style="margin-top:18px;width:100%">Quiero este plan</button></article>
         </div>
       </section>
 
@@ -470,8 +474,8 @@
     </main>
 
     <footer>
-      <span>LuisiFit Brand Style Guide · v2.0 · Boutique Palette</span>
-      <span>Fonts: <strong>Syne</strong> for headings · <strong>DM Sans</strong> for body</span>
+      <span>LuisiFit Brand Style Guide · v2.1 · Boutique Palette + Pairing B</span>
+      <span>Fonts: <strong>Space Grotesk</strong> for hero/display · <strong>Source Sans 3</strong> for section headings · <strong>Inter</strong> for body/UI</span>
     </footer>
   </div>
 
